@@ -1,0 +1,25 @@
+# 实验3 构建与运行产物（不纳入版本管理）
+build/
+*.o
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+Makefile*
+.qmake.stash
+*.pro.user
+*.pro.user.*
+debug/
+release/
+
+# 运行时数据库：由程序首次启动自动创建，便于复现实验
+data/*.db
+data/*.db-journal
+data/*.sqlite
+config/db.local.ini
+
+# 系统与编辑器临时文件
+~$*
+Thumbs.db
+Desktop.ini
+.vscode/
