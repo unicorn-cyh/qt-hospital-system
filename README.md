@@ -42,7 +42,8 @@
 │  │  ├─ PageIds.h                页面枚举与开发者信息常量
 │  │  ├─ LoginPage / WelcomePage / PatientPage / PatientEditPage
 │  │  └─ ManagePages.h/.cpp       医生/科室/操作记录/通用查询页 + 3 个对话框
-│  └─ util/SelfTest.h/.cpp        自动验证 46 项 + 生成界面截图
+│  ├─ util/SelfTest.h/.cpp        自动验证 46 项 + 生成界面截图
+│  └─ tests/                      QtTest 子工程：28 个单元测试用例（见 tests/README.md）
 ├─ sql/
 │  ├─ schema.sql                   建表脚本（可用 Navicat 直接执行）
 │  └─ seed.sql                     初始数据（3 用户 / 4 科室 / 4 医生 / 8 患者）
@@ -52,8 +53,8 @@
 │  ├─ 验证日志.txt                 46 项验证的逐项记录
 │  ├─ 测试场景结果.md              测试场景表格（可直接用于实验报告）
 │  ├─ AI辅助开发记录.md            代表性 AI 辅助过程（问题→提示词→方案→验证→修改）
+│  ├─ 单元测试日志.txt             28 项 QtTest 单元测试输出
 │  └─ 录屏指引.md                  测试视频录制步骤
-├─ tests/                          测试说明
 └─ README.md                       本文件
 ```
 
@@ -77,6 +78,16 @@ release\HospitalSystem.exe
 首次运行会自动在 `data/hospital.db` 建表并导入种子数据，**无需手工配置数据库或安装服务**。
 若要在 Navicat 中查看/设计，用 Navicat for SQLite 打开该 `.db` 文件即可；也可执行 `sql/schema.sql` 在 MySQL 中建库，
 再通过工具栏「连接设置」切换到 `QMYSQL` 并填写主机/端口/用户名/密码。
+
+### 单元测试
+
+```bat
+cd HospitalSystem\tests
+mkdir build && cd build
+qmake ..\tests.pro
+mingw32-make -j4
+release\tst_repository.exe            :: 28 项单元测试
+```
 
 ### 命令行参数
 
@@ -116,15 +127,22 @@ release\HospitalSystem.exe
 
 ## 六、自动验证结果
 
+验证分两层：**QtTest 单元测试**（28 项，毫秒级）与 **`--selftest` 集成验证**（46 项，走完整 UI 链路）。
+
 ```
+HospitalSystem/tests/build/release/tst_repository.exe
+→ Totals: 28 passed, 0 failed, 0 skipped.
+
 HospitalSystem.exe --selftest --out docs
 → Total: 46 checks, 0 failed.
 ```
 
-覆盖：连接与建表、登录凭据、多字段模糊查询、查询无结果、缺失/重复/非法数据、修改刷新、
+集成层覆盖：连接与建表、登录凭据、多字段模糊查询、查询无结果、缺失/重复/非法数据、修改刷新、
 表格代理编辑提交与回滚、删除确认两条路径、连续 CRUD 一致性、操作日志、外键约束、
 通用查询 SQL 注入防护、数据库连接失败与恢复，以及 12 张界面截图。
-详见 `docs/验证日志.txt` 与 `docs/测试场景结果.md`。
+单元层覆盖：连接失败文案、种子数据幂等、登录四分支、六类字段校验、`LIKE` 转义与四列命中、
+增删改与日志同事务、通用查询白名单与参数绑定。
+详见 `docs/验证日志.txt`、`docs/测试场景结果.md`、`docs/单元测试日志.txt`。
 
 ## 七、代表性 AI 辅助开发过程
 

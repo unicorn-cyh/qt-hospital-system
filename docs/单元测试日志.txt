@@ -1,0 +1,33 @@
+********* Start testing of TestRepository *********
+Config: Using QtTest library 6.11.2, Qt 6.11.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 13.1.0), windows 11
+PASS   : TestRepository::initTestCase()
+PASS   : TestRepository::openFailsForMissingDirectory()
+PASS   : TestRepository::seedDataImportedOnce()
+PASS   : TestRepository::loginRejectsUnknownUser()
+PASS   : TestRepository::loginRejectsWrongPassword()
+PASS   : TestRepository::loginRejectsEmptyCredential()
+PASS   : TestRepository::loginAcceptsCorrectPassword()
+PASS   : TestRepository::hashPasswordIsStableSha256()
+PASS   : TestRepository::validateRejectsEmptyId()
+PASS   : TestRepository::validateRejectsDuplicateId()
+PASS   : TestRepository::validateRejectsBadIdCard()
+PASS   : TestRepository::validateRejectsBadMobile()
+PASS   : TestRepository::validateRejectsBadDob()
+PASS   : TestRepository::validateRejectsOutOfRangeHeight()
+PASS   : TestRepository::escapeLikeEscapesWildcards()
+PASS   : TestRepository::searchHitsByName()
+PASS   : TestRepository::searchWithoutFieldCoversFourColumns()
+PASS   : TestRepository::searchWithWildcardIsLiteral()
+PASS   : TestRepository::searchReturnsEmptyForNoMatch()
+PASS   : TestRepository::savePatientWritesRowAndLog()
+PASS   : TestRepository::removePatientDeletesRow()
+PASS   : TestRepository::removeMissingPatientReportsError()
+PASS   : TestRepository::genericQueryRejectsWriteStatement()
+PASS   : TestRepository::genericQueryRejectsMultipleStatements()
+PASS   : TestRepository::genericQueryRejectsForbiddenKeyword()
+PASS   : TestRepository::genericQueryRunsSelect()
+PASS   : TestRepository::genericQueryBindsParameters()
+PASS   : TestRepository::cleanupTestCase()
+Totals: 28 passed, 0 failed, 0 skipped, 0 blacklisted, 50ms
+********* Finished testing of TestRepository *********
+qt.sql.qsqldatabase: QSqlDatabase requires a QCoreApplication

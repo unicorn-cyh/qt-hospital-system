@@ -23,3 +23,11 @@ config/db.local.ini
 Thumbs.db
 Desktop.ini
 .vscode/
+
+# 单元测试子工程构建目录
+HospitalSystem/tests/build/
+
+# 报告生成脚本的中间产物
+_tools/.cache/
+# 勘察过程的临时输出
+_work/
