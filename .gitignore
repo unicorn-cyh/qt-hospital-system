@@ -31,3 +31,6 @@ HospitalSystem/tests/build/
 _tools/.cache/
 # 勘察过程的临时输出
 _work/
+
+# AI 工具自身的记忆目录，不属于实验成果
+.workbuddy/
