@@ -77,3 +77,19 @@ AI 同时建议把字段名直接拼进 SQL：`"... WHERE " + column + " LIKE :k
 **结论**：AI 生成的代码在「能编译」和「数据流向」上给出了可用的骨架，但参数绑定次数、
 通配符语义和注入防护必须靠实际的数据库结果验证才能发现；最终以「SQL 实际执行结果 +
 视图显示 + 库内 COUNT/字段值比对」三重校验确认修改正确。
+
+## 8. 用单元测试把结论固定下来
+
+集成验证只能证明「这一次跑对了」，为了防后续重构回退，把这次修改的四个关键结论写成了
+`HospitalSystem/tests` 里的 QtTest 用例，每次构建后 50 ms 即可重跑：
+
+| 用例 | 断言内容 |
+| --- | --- |
+| `escapeLikeEscapesWildcards` | `50%` → `50\%`、`a_b` → `a\_b`、`c\d` → `c\\d` |
+| `searchHitsByName` | 「姓名 + 张」命中 1 条且为 `P0001` |
+| `searchWithoutFieldCoversFourColumns` | 「全部 + 13800138001」也能命中 `P0001`（证明四列都参与匹配） |
+| `searchWithWildcardIsLiteral` | 「姓名 + %」命中 0 条（证明 `%` 已按字面量处理） |
+| `searchReturnsEmptyForNoMatch` | 「查无此人XYZ」返回空列表且不报错 |
+| `genericQueryRejectsWriteStatement` / `RejectsMultipleStatements` / `RejectsForbiddenKeyword` | 三类注入写法全部被拒绝 |
+
+这 6 条与集成验证的第 11、13、15、35、36、37 项互为印证：前者验证函数契约，后者验证 UI 链路。
