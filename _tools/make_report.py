@@ -20,8 +20,24 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = r"D:\Qt_project\实验3"
 TEMPLATE = os.path.join(ROOT, "实验3-QtSQL数据库模块与View-Model结构的使用_2026秋.docx")
+TEMPLATE_BASE = os.path.join(ROOT, "_tools", "template_base.docx")
 OUTPUT = os.path.join(ROOT, "实验3-QtSQL数据库模块与View-Model结构的使用-实验报告-陈奕宏-2024414290204.docx")
 SHOTS = os.path.join(ROOT, "docs", "screenshots")
+
+
+def _template_is_clean(path):
+    """模板任务书单元格只有约 1.6 千字；若被编辑器写入正文会膨胀到上万字。"""
+    try:
+        t = Document(path)
+        cell = t.tables[0].rows[-1].cells[0]
+        return len(cell.text) < 3000 and len(t.paragraphs) <= 8
+    except Exception:
+        return False
+
+
+if not _template_is_clean(TEMPLATE) and os.path.exists(TEMPLATE_BASE):
+    print("模板文件疑似被编辑器改写，改用 _tools/template_base.docx 作为底稿")
+    TEMPLATE = TEMPLATE_BASE
 
 doc = Document(TEMPLATE)
 
@@ -292,7 +308,7 @@ table([
     ("开发工具", "Qt Creator 18、qmake 3.1、mingw32-make 4.2.1；Navicat for SQLite（查看 / 设计数据库）"),
     ("编程语言", "C++17"),
     ("数据库", "SQLite 3（免安装、可直接交付 .db）；工具栏「连接设置」可切换 QMYSQL / QODBC 对接 Navicat 设计的库"),
-    ("版本管理", "Git 2.56（本地仓库 master 分支，按实验步骤分阶段提交）"),
+    ("版本管理", "Git 2.56；仓库托管于 GitHub（unicorn-cyh/qt-hospital-system），master 分支按实验步骤分阶段提交"),
     ("测试框架", "Qt Test（QtTest）单元测试 28 项 + 程序内置 --selftest 集成验证 46 项"),
 ], [3.4, 14.2], size=9.5)
 
@@ -938,7 +954,7 @@ Total: 46 checks, 0 failed.
 para("逐项记录见 docs/验证日志.txt，表格版见 docs/测试场景结果.md。这两份文件与报告第五章的表格是同一次运行的产物。")
 
 heading("（三）Git 版本管理", 2)
-para("工程使用本地 Git 仓库（master 分支），按「骨架 → 数据库 → 模型 → 界面 → 功能闭环 → 文档 → 测试 → 报告」"
+para("工程使用 Git 仓库（master 分支），托管于 GitHub（https://github.com/unicorn-cyh/qt-hospital-system），按「骨架 → 数据库 → 模型 → 界面 → 功能闭环 → 文档 → 测试 → 报告」"
      "分阶段提交，提交信息采用 init / feat / docs / test 前缀，便于回溯每一次改动对应的功能点。"
      "提交历史如下：")
 table([
@@ -957,7 +973,8 @@ table([
     ("8deee8e", "2026-11-23 20:38", "init: 搭建 qmake 工程骨架与五张数据表的 SQL 设计"),
 ], [2.0, 3.6, 12.0], size=8.5)
 para("完整输出见 docs/Git提交历史.txt。.gitignore 排除了 build/、运行时 .db 文件、Qt Creator 的 .pro.user "
-     "与 Office 临时文件，因此仓库里只有源码、SQL、文档与截图，克隆后可直接构建。")
+     "与 Office 临时文件，因此仓库里只有源码、SQL、文档与截图，克隆后可直接构建。"
+     "本地 master 已推送到远端 origin，本地与远端指向同一提交。")
 
 # ================================================================
 # 八、演示视频

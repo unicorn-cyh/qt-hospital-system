@@ -153,6 +153,12 @@ HospitalSystem.exe --selftest --out docs
 
 按实验步骤分阶段提交，可用 `git log --oneline --graph` 查看；报告中的「Github 日志」章节即取自该历史。
 
+远端仓库：<https://github.com/unicorn-cyh/qt-hospital-system>（master 分支，共 13 次提交）。
+
+```bat
+git clone https://github.com/unicorn-cyh/qt-hospital-system.git
+```
+
 ## 九、实验报告
 
 `实验3-QtSQL数据库模块与View-Model结构的使用-实验报告-陈奕宏-2024414290204.docx` 由
